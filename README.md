@@ -19,7 +19,7 @@ dockermgr update super-productivity
 ## Install and run container
   
 ```shell
-dockerHome="/var/lib/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes"
+dockerHome="/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes"
 mkdir -p "$dockerHome"
 git clone "https://github.com/dockermgr/super-productivity" "$HOME/.local/share/CasjaysDev/dockermgr/super-productivity"
 cp -Rfva "$HOME/.local/share/CasjaysDev/dockermgr/super-productivity/volumes/." "$dockerHome/"
@@ -46,8 +46,8 @@ services:
       - TZ=America/New_York
       - HOSTNAME=super-productivity
     volumes:
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes/data:/data:z"
-      - "/var/lib/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes/config:/config:z"
+      - "/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes/data:/data:z"
+      - "/srv/$USER/docker/casjaysdevdocker/super-productivity/latest/volumes/config:/config:z"
     ports:
       - 80:80
     restart: always
